@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenAudit Agent — visual UI audit with Nemotron VL on Nebius</title>
+<meta name="description" content="Drop a UI screenshot, get a structured layout / contrast / overlap audit from NVIDIA Nemotron 3.5 Super VL via Nebius Token Factory.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ScreenAudit <span>Agent</span></h1>
+  <p class="tagline">Visual UI audits for developers &amp; QA — NVIDIA Nemotron 3.5 Super VL,
+  called directly on <strong>Nebius Token Factory</strong> (no router).</p>
+  <p class="status" id="status">Status: sample mode works offline. Live audits need a
+  Nebius Token Factory API key (Builder Program credits pending for the author —
+  bring your own key below, or run <code>server.py</code> locally).</p>
+</header>
+
+<main>
+  <section class="panel">
+    <div id="drop" tabindex="0" role="button" aria-label="Drop a screenshot here or click to choose a file">
+      <p><strong>Drop a UI screenshot</strong> here, or click to choose a file</p>
+      <p class="hint">PNG / JPG / WebP, up to 10 MB. The image is only sent to Nebius Token Factory when you run a live audit.</p>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+    <img id="preview" alt="Screenshot preview" hidden>
+
+    <label class="field">Context for the auditor (optional)
+      <input type="text" id="context" placeholder="e.g. mobile checkout screen, dark mode">
+    </label>
+
+    <div class="row">
+      <button id="sampleBtn" type="button">Run sample audit (offline)</button>
+      <button id="exampleBtn" type="button" class="ghost">Load example screenshot</button>
+    </div>
+
+    <fieldset>
+      <legend>Live audit</legend>
+      <label class="field">Your Nebius Token Factory API key
+        <input type="password" id="apiKey" autocomplete="off" spellcheck="false"
+               placeholder="Used only in this tab, sent only to api.tokenfactory.nebius.com, never stored">
+      </label>
+      <button id="liveBtn" type="button">Run live audit</button>
+      <p class="hint" id="liveHint">Direct browser call to Token Factory. If your browser
+      blocks it (CORS/network), run the bundled local server instead:
+      <code>NEBIUS_API_KEY=… python3 server.py</code> — same UI, key stays server-side.</p>
+    </fieldset>
+  </section>
+
+  <section class="panel" id="reportPanel" hidden>
+    <h2>Audit report</h2>
+    <p id="sampleBanner" class="sample" hidden><strong>SAMPLE</strong> — hand-written
+    example output for the bundled broken-UI screenshot. This is <em>not</em> a live
+    model result; live results appear once credits/API key are available.</p>
+    <p id="summary"></p>
+    <p id="counts" class="counts"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Severity</th><th>Category</th><th>Location</th><th>Problem</th><th>Fix</th></tr></thead>
+        <tbody id="issues"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="meta"></p>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+
+<footer>
+  <p>Built for the Nebius AI Builder Hackathon. Model
+  <code>nvidia/Nemotron-3.5-Super-VL</code> · $0.30/1M input tokens ·
+  $0.90/1M output tokens — a typical audit costs a fraction of a cent.
+  <a href="https://github.com/MBOLANG30/screenaudit-agent">Source on GitHub</a> (MIT).</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
