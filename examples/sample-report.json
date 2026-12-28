@@ -1,0 +1,42 @@
+{
+  "sample": true,
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "summary": "SAMPLE REPORT \u2014 hand-written example, not a live model result. The example screen has one critical overlap hiding the primary action, low-contrast body text, a clipped heading, and touch targets below 44px.",
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "overlap",
+      "location": "bottom-right, over the checkout button",
+      "problem": "A promotional badge overlaps the primary 'Checkout' button and hides part of its label.",
+      "fix": "Move the badge above the button or add 16px clearance; keep the primary action fully visible and clickable."
+    },
+    {
+      "severity": "high",
+      "category": "contrast",
+      "location": "product description paragraph",
+      "problem": "Light grey text (#b5b5b5) on white is about 2.0:1 contrast, below WCAG AA 4.5:1.",
+      "fix": "Darken body text to at least #595959 on white (7.0:1) or #767676 minimum (4.54:1)."
+    },
+    {
+      "severity": "medium",
+      "category": "clipping",
+      "location": "page heading, top-left",
+      "problem": "The heading is truncated mid-word by its fixed-width container.",
+      "fix": "Let the heading wrap (remove fixed width / white-space: nowrap) or reduce font size on narrow screens."
+    },
+    {
+      "severity": "medium",
+      "category": "touch-target",
+      "location": "quantity +/- controls",
+      "problem": "The +/- buttons render at roughly 24x24px, below the 44x44px recommended target.",
+      "fix": "Increase hit area to at least 44x44px with padding, keeping the visual glyph centered."
+    },
+    {
+      "severity": "low",
+      "category": "layout",
+      "location": "price cards row",
+      "problem": "Cards have uneven heights and misaligned baselines, making prices hard to compare.",
+      "fix": "Use a grid with equal row heights and align price baselines; keep 16px gutters consistent."
+    }
+  ]
+}
