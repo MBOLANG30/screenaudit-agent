@@ -20,13 +20,15 @@ router) for the Nebius AI Builder Hackathon.
 - ✅ Web UI deployed (GitHub Pages), sample mode fully working offline.
 - ✅ CLI + local server implemented; 15 offline tests passing.
 - ✅ Example screenshot with five intentional defects in `examples/`.
-- ⏳ **Live model calls are not yet demonstrated.** The author's Nebius
-  Builder Program credits ($25 Token Factory) are still pending approval, so
-  no API key exists yet. Every example output in this repo and demo is a
-  **hand-written sample, labelled SAMPLE** — not a model result.
-- 🔜 First live audit runs the moment credits land; the sample report will
-  then be replaced/augmented with the real model output for the same
-  screenshot, so judges can compare.
+- ✅ **First live model call succeeded 2 Jan 2027.** Builder Program
+  Token Factory credit ($25, no card) was claimed 1 Jan 2027; the live
+  audit of `examples/broken-ui.png` returned 0 critical / 2 high /
+  1 medium (882 tokens in, 3328 out). Full record:
+  `examples/live-report-2027-01-02.md`. It caught 3 of the 5 intentional
+  defects and missed low-contrast text and misaligned price cards —
+  recorded honestly, not edited.
+- The offline example output remains a **hand-written sample, labelled
+  SAMPLE**, kept next to the real report so judges can compare.
 
 Nothing here claims a live result that hasn't happened.
 
@@ -100,8 +102,9 @@ python3 -m unittest discover -s tests -v
 - [x] **Deployment proven first** — demo live on GitHub Pages before feature work.
 - [x] **Platform-native core** — direct Nebius Token Factory runtime calls to
   Nemotron 3.5 Super VL, no router; meaningful use of the NVIDIA vision model.
-- [ ] **Verifiable real usage** — example input is real and in-repo; real model
-  output pending Builder Program credits (labelled sample until then).
+- [x] **Verifiable real usage** — first live Token Factory call 2 Jan 2027,
+  real report in `examples/live-report-2027-01-02.md` beside the labelled
+  sample; caught 3/5 intentional defects, misses recorded.
 - [x] **Complete, honest presentation** — this README, MIT license, labelled
   sample, stated limitations. (Demo video <3 min still to record before submit.)
 - [x] **Judging requirements completable with own resources** — free tier
@@ -109,8 +112,8 @@ python3 -m unittest discover -s tests -v
 
 ## Roadmap to submission (deadline 12 Mar 2027)
 
-1. Claim Builder Program credits when approved; run first live audit on
-   `examples/broken-ui.png`; commit the real report next to the sample.
+1. ~~Claim Builder Program credits; run first live audit; commit the real
+   report next to the sample.~~ Done 1–2 Jan 2027.
 2. Report quality pass: multi-screenshot batch, before/after re-audit diff.
 3. Record <3 min demo video; write Devpost entry; submit in the first week
    of March 2027.
